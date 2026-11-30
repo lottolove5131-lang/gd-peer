@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "port_congestion",
+      "front_man": "congestion_advisor",
+      "aliases": [
+        "port_congestion",
+        "congestion_advisor"
+      ],
+      "url": "port_congestion"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

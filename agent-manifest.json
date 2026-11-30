@@ -1,0 +1,57 @@
+{
+  "brand": "Port Congestion Advisory",
+  "networks": [
+    {
+      "name": "port_congestion",
+      "front_man": "congestion_advisor",
+      "hocon": "./port_congestion.network.json",
+      "description": "Fictional berth waits, inspection rates and storm notes for seven made-up ports.",
+      "tags": ["agentic-web-peer"],
+      "sample_queries": [
+        "How long is the berth wait at Crypt Bay right now?",
+        "Which of the seven ports has the highest customs inspection rate?",
+        "Is Foghorn Reach in storm season?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Instructions only. This peer calls no other site and shares no actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "port_congestion",
+    "front_man": "congestion_advisor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#0f766e" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "port_congestion",
+        "front_man": "congestion_advisor",
+        "aliases": ["port_congestion", "congestion_advisor"],
+        "url": "port_congestion"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": false,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}
